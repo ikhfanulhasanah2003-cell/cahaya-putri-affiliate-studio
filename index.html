@@ -1,1 +1,267 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6F1111">
+<title>Cahaya Putri Affiliate Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6f4;color:#3c2528;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#4d1015,#961325);color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+.logo{color:#e4b38e;font-size:13px;letter-spacing:3px}
+header h1{font-family:Georgia,serif;font-size:27px;margin:10px 0 5px}
+header p{font-size:12px;color:#f1d9d3}
+main{padding:18px 15px 100px}
+h2{font-size:19px;color:#6f1111}
+.welcome{font-size:13px;color:#856e6c;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat,.panel{background:white;border:1px solid #efdfdc;border-radius:15px;padding:16px}
+.stat strong{display:block;font-size:23px;color:#961325;margin-top:8px}
+.stat span{font-size:12px;color:#876e6e}
+.section{margin-top:25px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.menu button{background:#fff;border:1px solid #ecd9d6;border-radius:15px;padding:18px 10px;text-align:left;color:#6f1111;font-size:14px;font-weight:bold;min-height:90px}
+.menu small{display:block;color:#997e7a;font-weight:normal;margin-top:8px}
+.panel{margin-top:12px}
+label{display:block;font-size:12px;margin:12px 0 6px;color:#765456}
+input,textarea,select{width:100%;padding:12px;border:1px solid #e5ceca;border-radius:9px;background:#fff;font:14px Arial;color:#43282b}
+textarea{min-height:100px;resize:vertical}
+.primary{width:100%;background:#961325;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold;margin-top:14px}
+.secondary{background:#f8ebed;color:#861725;border:1px solid #e8c9cc;border-radius:9px;padding:10px}
+.item{background:white;padding:13px;border:1px solid #efdfdc;border-radius:12px;margin-top:10px;font-size:13px}
+.item b{color:#771421}
+.result{white-space:pre-wrap;background:#fff8f5;border:1px dashed #c99585;padding:14px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eadbd8;display:flex;justify-content:space-around;padding:10px 3px}
+nav button{border:0;background:none;color:#866b6c;font-size:11px}
+nav button.active{color:#961325;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.muted{font-size:12px;color:#947e7b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ CAHAYA PUTRI ✦</div>
+<h1>Affiliate Studio</h1>
+<p>Your Beauty, Fashion & Lifestyle Business Assistant</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+<h2>Selamat Datang! ♡</h2>
+<p class="welcome">Mari kembangkan bisnis affiliate Cahaya Putri.</p>
+<div class="stats">
+<div class="stat">📦 <strong id="total">0</strong><span>Produk tersimpan</span></div>
+<div class="stat">✍️ <strong id="captions">0</strong><span>Caption dibuat</span></div>
+</div>
+<div class="section">
+<h2>Menu Utama</h2>
+<div class="menu">
+<button onclick="show('products')">📦 Produk Affiliate<small>Kelola produk dan link</small></button>
+<button onclick="show('caption')">✍️ Caption Studio<small>Buat caption promosi</small></button>
+<button onclick="show('content')">💡 Ide Konten<small>Inspirasi konten harian</small></button>
+<button onclick="show('video')">🎬 AI Video Studio<small>Rancang storyboard video</small></button>
+</div>
+</div>
+<div class="section">
+<h2>Catatan</h2>
+<div class="panel">
+<p class="muted">Mulai dengan menambahkan produk affiliate pertama kamu.</p>
+<button class="primary" onclick="show('products')">+ Tambahkan Produk</button>
+</div>
+</div>
+</section>
+
+<section id="products" class="page">
+<h2>📦 Produk Affiliate</h2>
+<p class="muted">Simpan produk dan tautan Shopee kamu.</p>
+<div class="panel">
+<label>Nama Produk</label>
+<input id="pname" placeholder="Contoh: Serum wajah">
+<label>Kategori</label>
+<select id="pcat">
+<option>Beauty & Skincare</option>
+<option>Fashion Wanita</option>
+<option>Fashion Muslim</option>
+<option>Perawatan Rambut</option>
+<option>Lainnya</option>
+</select>
+<label>Harga Produk</label>
+<input id="price" placeholder="Contoh: Rp29.000">
+<label>Komisi (%)</label>
+<input id="commission" type="number" placeholder="Contoh: 7.5">
+<label>Link Affiliate Shopee</label>
+<input id="plink" placeholder="Tempel link Shopee">
+<button class="primary" onclick="addProduct()">Simpan Produk</button>
+</div>
+<h2>Daftar Produk Saya</h2>
+<div id="productList"></div>
+</section>
+
+<section id="caption" class="page">
+<h2>✍️ Caption Studio</h2>
+<p class="muted">Buat teks promosi dengan gaya soft selling Cahaya Putri.</p>
+<div class="panel">
+<label>Nama Produk</label>
+<input id="cname" placeholder="Nama produk">
+<label>Keunggulan Produk</label>
+<textarea id="benefit" placeholder="Tuliskan keunggulan produk..."></textarea>
+<label>Gaya Caption</label>
+<select id="style">
+<option value="soft">Soft selling dan hangat</option>
+<option value="elegan">Elegan dan feminin</option>
+<option value="story">Storytelling</option>
+</select>
+<button class="primary" onclick="makeCaption()">Buat Caption</button>
+<div id="captionResult" class="result" style="display:none"></div>
+<button id="copyCaption" class="secondary" style="display:none" onclick="copyText('captionResult')">Salin Caption</button>
+</div>
+</section>
+
+<section id="content" class="page">
+<h2>💡 Ide Konten</h2>
+<p class="muted">Inspirasi konten untuk Beauty & Fashion.</p>
+<div class="panel">
+<label>Pilih Kategori</label>
+<select id="ideaCat">
+<option>Beauty & Skincare</option>
+<option>Fashion Wanita</option>
+<option>Fashion Muslim</option>
+</select>
+<button class="primary" onclick="makeIdea()">Buat Ide Konten</button>
+<div id="ideaResult" class="result" style="display:none"></div>
+</div>
+</section>
+
+<section id="video" class="page">
+<h2>🎬 AI Video Studio</h2>
+<p class="muted">Rancangan storyboard video affiliate faceless.</p>
+<div class="panel">
+<label>Nama Produk</label>
+<input id="vname" placeholder="Nama produk">
+<label>Durasi Video</label>
+<select id="duration">
+<option>15 detik</option>
+<option>20 detik</option>
+<option>30 detik</option>
+</select>
+<label>Konsep Video</label>
+<select id="concept">
+<option>UGC Soft Selling</option>
+<option>Premium Product Showcase</option>
+<option>Cinematic Aesthetic</option>
+</select>
+<button class="primary" onclick="makeVideo()">Buat Storyboard</button>
+<div id="videoResult" class="result" style="display:none"></div>
+<button id="copyVideo" class="secondary" style="display:none" onclick="copyText('videoResult')">Salin Storyboard</button>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="show('home',this)">⌂<br>Beranda</button>
+<button onclick="show('products',this)">▣<br>Produk</button>
+<button onclick="show('caption',this)">✎<br>Caption</button>
+<button onclick="show('content',this)">✧<br>Konten</button>
+<button onclick="show('video',this)">▷<br>Video</button>
+</nav>
+
+<script>
+let products=JSON.parse(localStorage.getItem('cp_products')||'[]');
+let captionCount=Number(localStorage.getItem('cp_captions')||0);
+
+function show(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='home');
+window.scrollTo(0,0);
+}
+
+function update(){
+document.getElementById('total').textContent=products.length;
+document.getElementById('captions').textContent=captionCount;
+document.getElementById('productList').innerHTML=products.map((p,i)=>`
+<div class="item"><b>${escapeHTML(p.name)}</b><br>
+${escapeHTML(p.cat)} · ${escapeHTML(p.price||'Harga belum diisi')}<br>
+Komisi: ${escapeHTML(p.commission||'0')}%
+${p.link?`<p><a href="${escapeHTML(p.link)}" target="_blank">Buka Link Produk</a></p>`:''}
+<button class="secondary" onclick="removeProduct(${i})">Hapus</button></div>`).join('')||'<p class="muted">Belum ada produk tersimpan.</p>';
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addProduct(){
+let name=document.getElementById('pname').value.trim();
+if(!name){alert('Masukkan nama produk terlebih dahulu.');return}
+let link=document.getElementById('plink').value.trim();
+if(link&&!/^https?:\/\//i.test(link)){alert('Link harus diawali https:// atau http://');return}
+products.push({
+name,cat:document.getElementById('pcat').value,
+price:document.getElementById('price').value,
+commission:document.getElementById('commission').value,
+link
+});
+localStorage.setItem('cp_products',JSON.stringify(products));
+['pname','price','commission','plink'].forEach(id=>document.getElementById(id).value='');
+update();alert('Produk berhasil disimpan!');
+}
+function removeProduct(i){
+if(confirm('Hapus produk ini?')){
+products.splice(i,1);
+localStorage.setItem('cp_products',JSON.stringify(products));
+update();
+}
+}
+function makeCaption(){
+let name=document.getElementById('cname').value.trim();
+let benefit=document.getElementById('benefit').value.trim();
+if(!name){alert('Masukkan nama produk.');return}
+let style=document.getElementById('style').value;
+let opening=style==='elegan'?'Terkadang, sentuhan kecil bisa membuat penampilan terasa lebih istimewa. ✨':style==='story'?'Pernah merasa ingin tampil menarik tanpa harus mengeluarkan banyak biaya? ♡':'Ada rekomendasi menarik yang mungkin kamu suka! ♡';
+let result=opening+'\n\nKenalan dengan '+name+'.\n\n'+(benefit||'Pilihan menarik untuk menemani keseharianmu.')+'\n\nCantik dan percaya diri tidak harus selalu mahal. Temukan pilihan yang sesuai dengan kebutuhanmu. 💕\n\nLihat detail produknya melalui tautan affiliate yang tersedia.\n\n#CahayaPutri #BeautyFinds #AffordableFashion';
+document.getElementById('captionResult').textContent=result;
+document.getElementById('captionResult').style.display='block';
+document.getElementById('copyCaption').style.display='block';
+captionCount++;localStorage.setItem('cp_captions',captionCount);update();
+}
+function makeIdea(){
+let cat=document.getElementById('ideaCat').value;
+let ideas=cat==='Beauty & Skincare'?[
+'3 produk skincare untuk rutinitas sederhana',
+'Kesalahan memilih skincare yang sering dilakukan',
+'Review tekstur produk dengan close-up',
+'Rekomendasi produk kecantikan terjangkau',
+'Rutinitas perawatan diri sehari-hari'
+]:[
+'3 inspirasi outfit feminin dan elegan',
+'Padu padan outfit dengan harga terjangkau',
+'Outfit simpel untuk aktivitas sehari-hari',
+'Rekomendasi fashion yang nyaman dipakai',
+'Inspirasi gaya anggun tanpa berlebihan'
+];
+document.getElementById('ideaResult').textContent=ideas.map((x,i)=>(i+1)+'. '+x).join('\n\n');
+document.getElementById('ideaResult').style.display='block';
+}
+function makeVideo(){
+let name=document.getElementById('vname').value.trim();
+if(!name){alert('Masukkan nama produk.');return}
+let duration=document.getElementById('duration').value;
+let concept=document.getElementById('concept').value;
+let result='KONSEP: '+concept+'\nPRODUK: '+name+'\nDURASI: '+duration+'\nFORMAT: Vertikal 9:16, faceless\n\nSCENE 1 — HOOK\nVisual: Close-up produk dengan pencahayaan lembut.\nVO: "Lagi mencari produk menarik untuk menemani keseharianmu?"\n\nSCENE 2 — PRODUCT SHOWCASE\nVisual: Tampilkan detail produk, warna, tekstur dan kemasan sesuai referensi asli.\nVO: "Kenalan dengan '+name+', pilihan menarik yang patut kamu pertimbangkan."\n\nSCENE 3 — BENEFIT\nVisual: Perlihatkan detail dan cara penggunaan produk jika sesuai.\nVO: "Praktis, menarik, dan bisa menjadi pilihan sesuai kebutuhanmu."\n\nSCENE 4 — CTA\nVisual: Produk tampil elegan dengan latar bersih.\nVO: "Kalau kamu tertarik, detail produknya bisa kamu lihat melalui tautan yang tersedia."\n\nCATATAN: Pertahankan bentuk, warna, label dan detail produk sesuai foto referensi. Tanpa wajah manusia. Gunakan musik lembut saat proses editing.';
+document.getElementById('videoResult').textContent=result;
+document.getElementById('videoResult').style.display='block';
+document.getElementById('copyVideo').style.display='block';
+}
+function copyText(id){
+let text=document.getElementById(id).textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Berhasil disalin!')).catch(()=>alert('Silakan salin teks secara manual.'))}
+else alert('Silakan tekan dan tahan teks untuk menyalinnya.');
+}
+update();
+</script>
+</body>
+</html>
